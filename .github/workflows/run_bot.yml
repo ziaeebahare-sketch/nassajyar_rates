@@ -29,4 +29,5 @@ jobs:
           BALE_BOT_TOKEN: ${{ secrets.BALE_BOT_TOKEN }}
           BALE_CHAT_ID: ${{ secrets.BALE_CHAT_ID }}
         run: |
-          python bale_bot.py
+           python nassajyar_bale_bot.py
+
