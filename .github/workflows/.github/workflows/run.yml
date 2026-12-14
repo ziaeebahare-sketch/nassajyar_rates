@@ -1,0 +1,35 @@
+name: Daily Rates Bot
+
+on:
+  schedule:
+    # ساعت 8:00 صبح ایران (معادل 4:30 به وقت UTC)
+    - cron: '30 4 * * *'
+    # ساعت 12:00 ظهر ایران (معادل 8:30 به وقت UTC)
+    - cron: '30 8 * * *'
+  # امکان اجرای دستی در هر ساعت برای تست
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Run Rates Script
+        env:
+          BALE_BOT_TOKEN: ${{ secrets.BALE_BOT_TOKEN }}
+          BALE_CHAT_ID: ${{ secrets.BALE_CHAT_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python main.py
