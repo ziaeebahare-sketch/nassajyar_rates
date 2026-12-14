@@ -1,4 +1,6 @@
 {
-  "bot_token": "9274806121:AAHGLJEUB-8q-v1yX6IELVqv-_70-V9GVOg",
-  "chat_id": "-1005975791467"
+  "bale_bot_token": "9274806121:AAHGLJEUB-8q-v1yX6IELVqv-_70-V9GVOg",
+  "bale_chat_id": "-1005975791467",
+  "telegram_bot_token": "توکن_تلگرام_خود_را_اینجا_بگذار",
+  "telegram_chat_id": "شناسه_کانال_تلگرام_خود_را_اینجا_بگذار"
 }
